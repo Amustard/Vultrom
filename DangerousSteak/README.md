@@ -31,16 +31,16 @@ Requires Minecraft Bedrock **1.26.50 or newer**. No experiments. Double-click th
 
 ## Art
 
-The textures are **placeholders**, ready to be swapped for the real 16×16 pictures. Replace these files and keep the names:
+Mason's art: the full-size originals are in `art/` (`collars-sheet.png`, a 4×4 sheet of all 16 collars, and `dangerous-steak.png`). `tools/import_art.py` (needs Pillow) shrinks them to the 16×16 item textures in `DangerousSteak_RP/textures/items/` and makes both 64×64 pack icons from the steak. The originals are upscaled pixel art on a slightly uneven grid, so each 16×16 pixel takes the middle color of its spot in the original.
 
-| File | Item |
-|------|------|
-| `DangerousSteak_RP/textures/items/dangerous_steak.png` | Dangerous Steak |
-| `DangerousSteak_RP/textures/items/<color>_collar.png` | Collars: `white`, `orange`, `magenta`, `light_blue`, `yellow`, `lime`, `pink`, `gray`, `light_gray`, `cyan`, `purple`, `blue`, `brown`, `green`, `red`, `black` |
-| `DangerousSteak_RP/textures/particle/dogfight_skull.png` | Skull bubble (8×8) |
-| `DangerousSteak_RP/pack_icon.png`, `DangerousSteak_BP/pack_icon.png` | Pack icons (64×64) |
+To change the art, replace a file in `art/` (same layout), then run:
 
-Then run `DangerousSteak/tools/build-dist.sh`. `make_placeholder_art.py` never overwrites an existing picture unless you pass `--force`.
+```bash
+python3 DangerousSteak/tools/import_art.py
+DangerousSteak/tools/build-dist.sh
+```
+
+The skull bubble (`DangerousSteak_RP/textures/particle/dogfight_skull.png`, 8×8) is still the generated placeholder. `make_placeholder_art.py` only draws missing files, so it never overwrites the real art.
 
 ## Folder layout
 
@@ -48,8 +48,10 @@ Then run `DangerousSteak/tools/build-dist.sh`. `make_placeholder_art.py` never o
 |------|------|
 | `DangerousSteak_BP/` | Behavior pack: items, recipes, `entities/wolf.json`, `scripts/main.js` (events, the half-second fight scan, messages), `scripts/brawl.js` (fight and team rules) |
 | `DangerousSteak_RP/` | Resource pack: item textures, the skull particle (`particles/skull.json`), interact-button text |
+| `art/` | Full-size source art (not in the packs) |
 | `vanilla/wolf.json` | Mojang's wolf from [bedrock-samples](https://github.com/Mojang/bedrock-samples) (v1.26.70.3), the input for `generate.py` |
 | `tools/generate.py` | Writes the items, recipes, item atlas, lang file and `entities/wolf.json` |
+| `tools/import_art.py` | `art/` → 16×16 item textures and pack icons |
 | `tools/make_placeholder_art.py` | Draws any missing placeholder textures |
 | `tools/test.mjs` | Pack consistency checks, fight rules, and `main.js` run against a mock `@minecraft/server` (`node DangerousSteak/tools/test.mjs`) |
 | `tools/build-dist.sh` | Regenerates, tests and zips `dist/` |
