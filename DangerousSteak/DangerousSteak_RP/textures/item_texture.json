@@ -1,0 +1,57 @@
+{
+	"resource_pack_name": "dangerous_steak",
+	"texture_name": "atlas.items",
+	"texture_data": {
+		"dogfight_dangerous_steak": {
+			"textures": "textures/items/dangerous_steak"
+		},
+		"dogfight_white_collar": {
+			"textures": "textures/items/white_collar"
+		},
+		"dogfight_orange_collar": {
+			"textures": "textures/items/orange_collar"
+		},
+		"dogfight_magenta_collar": {
+			"textures": "textures/items/magenta_collar"
+		},
+		"dogfight_light_blue_collar": {
+			"textures": "textures/items/light_blue_collar"
+		},
+		"dogfight_yellow_collar": {
+			"textures": "textures/items/yellow_collar"
+		},
+		"dogfight_lime_collar": {
+			"textures": "textures/items/lime_collar"
+		},
+		"dogfight_pink_collar": {
+			"textures": "textures/items/pink_collar"
+		},
+		"dogfight_gray_collar": {
+			"textures": "textures/items/gray_collar"
+		},
+		"dogfight_light_gray_collar": {
+			"textures": "textures/items/light_gray_collar"
+		},
+		"dogfight_cyan_collar": {
+			"textures": "textures/items/cyan_collar"
+		},
+		"dogfight_purple_collar": {
+			"textures": "textures/items/purple_collar"
+		},
+		"dogfight_blue_collar": {
+			"textures": "textures/items/blue_collar"
+		},
+		"dogfight_brown_collar": {
+			"textures": "textures/items/brown_collar"
+		},
+		"dogfight_green_collar": {
+			"textures": "textures/items/green_collar"
+		},
+		"dogfight_red_collar": {
+			"textures": "textures/items/red_collar"
+		},
+		"dogfight_black_collar": {
+			"textures": "textures/items/black_collar"
+		}
+	}
+}

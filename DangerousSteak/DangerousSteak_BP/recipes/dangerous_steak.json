@@ -1,0 +1,28 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "dogfight:dangerous_steak"
+		},
+		"tags": [
+			"crafting_table"
+		],
+		"pattern": [
+			"RRR",
+			"RSR",
+			"RRR"
+		],
+		"key": {
+			"R": {
+				"item": "minecraft:rotten_flesh"
+			},
+			"S": {
+				"item": "minecraft:cooked_beef"
+			}
+		},
+		"result": {
+			"item": "dogfight:dangerous_steak",
+			"count": 1
+		}
+	}
+}
