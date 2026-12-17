@@ -1,3 +1,6 @@
-## Dangerous Steak addon — wolf interact buttons (touch / controller)
+## Dangerous Steak addon
 action.interact.dogfight.feed_steak=Feed Dangerous Steak
 action.interact.dogfight.collar=Put On Collar
+entity.dogfight:animal_keeper.name=Animal Keeper
+item.spawn_egg.entity.dogfight:animal_keeper.name=Animal Keeper Spawn Egg
+tile.dogfight:kennel_table.name=Kennel Table

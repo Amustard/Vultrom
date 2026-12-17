@@ -4,7 +4,7 @@ Minecraft **Bedrock** addon: rare **Sapphire** and **Ruby** ore, **Gemstone Cutt
 
 > Java Fabric (Security Guards, Camera, Trader Desk) lives on the [`java`](https://github.com/Amustard/Vultrom/tree/java) branch — including playable `dist/` jars.
 
-> **Dangerous Steak** (dog fights, Collars and teams) is a separate Bedrock addon in [`DangerousSteak/`](./DangerousSteak/), with its own packs and downloads.
+> **Dangerous Steak** (dog fights with Collar teams, wolf genetics and breeding, the Animal Keeper villager and the Battle Horn) is a separate Bedrock addon in [`DangerousSteak/`](./DangerousSteak/), with its own packs and downloads.
 
 ## Download (easiest)
 

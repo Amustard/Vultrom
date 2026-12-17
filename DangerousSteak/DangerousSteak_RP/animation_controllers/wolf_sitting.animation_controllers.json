@@ -1,0 +1,35 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.wolf.sitting": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"animations": [
+						"wolf_leg_default"
+					],
+					"transitions": [
+						{
+							"sitting": "(query.is_sitting && !query.property('dogfight:released')) || query.property('dogfight:hold')"
+						}
+					]
+				},
+				"sitting": {
+					"animations": [
+						{
+							"wolf_sitting": "!query.is_baby"
+						},
+						{
+							"wolf_baby_sitting": "query.is_baby"
+						}
+					],
+					"transitions": [
+						{
+							"default": "!((query.is_sitting && !query.property('dogfight:released')) || query.property('dogfight:hold'))"
+						}
+					]
+				}
+			}
+		}
+	}
+}

@@ -15,3 +15,7 @@ Thumbs.db
 # Local Minecraft / tooling
 com.mojang/
 .mcpelauncher/
+
+# Python bytecode
+__pycache__/
+*.pyc

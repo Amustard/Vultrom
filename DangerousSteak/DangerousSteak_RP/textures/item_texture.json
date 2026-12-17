@@ -52,6 +52,12 @@
 		},
 		"dogfight_black_collar": {
 			"textures": "textures/items/black_collar"
+		},
+		"dogfight_battle_horn": {
+			"textures": "textures/items/battle_horn"
+		},
+		"dogfight_report_order": {
+			"textures": "textures/items/book_written"
 		}
 	}
 }

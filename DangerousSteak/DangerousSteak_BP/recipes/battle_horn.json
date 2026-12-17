@@ -1,0 +1,31 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "dogfight:battle_horn"
+		},
+		"tags": [
+			"crafting_table"
+		],
+		"pattern": [
+			"  B",
+			"BB ",
+			"IL "
+		],
+		"key": {
+			"B": {
+				"item": "minecraft:bone"
+			},
+			"I": {
+				"item": "minecraft:iron_ingot"
+			},
+			"L": {
+				"item": "minecraft:leather"
+			}
+		},
+		"result": {
+			"item": "dogfight:battle_horn",
+			"count": 1
+		}
+	}
+}

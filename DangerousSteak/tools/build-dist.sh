@@ -1,7 +1,7 @@
 #!/bin/sh
 # Rebuild DangerousSteak/dist/: DangerousSteak-<version>.mcaddon (both packs) plus
 # DangerousSteak_BP-<version>.mcpack and DangerousSteak_RP-<version>.mcpack.
-# <version> is the manifests' header version (1.0.0); BP and RP must match.
+# <version> is the manifests' header version (for example 1.1.0); BP and RP must match.
 set -eu
 cd "$(dirname "$0")/.."
 

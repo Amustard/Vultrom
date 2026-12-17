@@ -1,0 +1,45 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "dogfight:animal_keeper",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/dogfight/animal_keeper"
+			},
+			"geometry": {
+				"default": "geometry.dogfight.animal_keeper"
+			},
+			"scripts": {
+				"scale": "0.9375",
+				"animate": [
+					"general",
+					{
+						"look_at_target": "!query.is_sleeping"
+					},
+					{
+						"move": "query.modified_move_speed"
+					},
+					{
+						"get_in_bed": "query.is_sleeping"
+					}
+				]
+			},
+			"animations": {
+				"general": "animation.villager.general",
+				"look_at_target": "animation.common.look_at_target",
+				"move": "animation.villager.move",
+				"get_in_bed": "animation.villager.get_in_bed"
+			},
+			"render_controllers": [
+				"controller.render.dogfight_animal_keeper"
+			],
+			"spawn_egg": {
+				"base_color": "#563C21",
+				"overlay_color": "#E8E2CC"
+			}
+		}
+	}
+}

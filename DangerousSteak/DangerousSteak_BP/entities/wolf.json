@@ -58,6 +58,61 @@
 					"type": "bool",
 					"default": false,
 					"client_sync": false
+				},
+				"dogfight:hold": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"dogfight:released": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"dogfight:strength": {
+					"type": "int",
+					"range": [
+						0,
+						10
+					],
+					"default": 0,
+					"client_sync": false
+				},
+				"dogfight:vitality": {
+					"type": "int",
+					"range": [
+						0,
+						10
+					],
+					"default": 0,
+					"client_sync": false
+				},
+				"dogfight:agility": {
+					"type": "int",
+					"range": [
+						0,
+						10
+					],
+					"default": 0,
+					"client_sync": false
+				},
+				"dogfight:endurance": {
+					"type": "int",
+					"range": [
+						0,
+						10
+					],
+					"default": 0,
+					"client_sync": false
+				},
+				"dogfight:resilience": {
+					"type": "int",
+					"range": [
+						0,
+						10
+					],
+					"default": 0,
+					"client_sync": false
 				}
 			}
 		},
@@ -323,6 +378,12 @@
 								"domain": "dogfight:state",
 								"operator": "!=",
 								"value": 2
+							},
+							{
+								"test": "bool_property",
+								"subject": "self",
+								"domain": "dogfight:hold",
+								"operator": "!="
 							}
 						]
 					}
@@ -360,10 +421,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -378,10 +458,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -405,10 +504,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -423,10 +541,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -450,10 +587,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -468,10 +624,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -509,10 +684,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -527,10 +721,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -568,10 +781,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -586,10 +818,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -627,10 +878,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -645,10 +915,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -686,10 +975,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -704,10 +1012,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -745,10 +1072,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -763,10 +1109,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -804,10 +1169,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -822,10 +1206,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -863,10 +1266,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -881,10 +1303,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -922,10 +1363,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -940,10 +1400,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -981,10 +1460,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -999,10 +1497,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -1040,10 +1557,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -1058,10 +1594,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -1099,10 +1654,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -1117,10 +1691,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -1158,10 +1751,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -1176,10 +1788,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -1217,10 +1848,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -1235,10 +1885,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -1276,10 +1945,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -1294,10 +1982,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -1335,10 +2042,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "self",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "self",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "self",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "is_family",
@@ -1353,10 +2079,29 @@
 										"value": 2
 									},
 									{
-										"test": "bool_property",
-										"subject": "other",
-										"domain": "dogfight:sitting",
-										"operator": "!="
+										"all_of": [
+											{
+												"test": "bool_property",
+												"subject": "other",
+												"domain": "dogfight:hold",
+												"operator": "!="
+											},
+											{
+												"any_of": [
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:sitting",
+														"operator": "!="
+													},
+													{
+														"test": "bool_property",
+														"subject": "other",
+														"domain": "dogfight:released"
+													}
+												]
+											}
+										]
 									},
 									{
 										"test": "int_property",
@@ -2207,6 +2952,181 @@
 			"minecraft:wolf_woods": {
 				"minecraft:variant": {
 					"value": 8
+				}
+			},
+			"dogfight:vitality_1": {
+				"minecraft:health": {
+					"value": 30,
+					"max": 30
+				}
+			},
+			"dogfight:agility_1": {
+				"minecraft:movement": {
+					"value": 0.27
+				}
+			},
+			"dogfight:resilience_1": {
+				"minecraft:knockback_resistance": {
+					"value": 0.0
+				}
+			},
+			"dogfight:vitality_2": {
+				"minecraft:health": {
+					"value": 32,
+					"max": 32
+				}
+			},
+			"dogfight:agility_2": {
+				"minecraft:movement": {
+					"value": 0.278
+				}
+			},
+			"dogfight:resilience_2": {
+				"minecraft:knockback_resistance": {
+					"value": 0.05
+				}
+			},
+			"dogfight:vitality_3": {
+				"minecraft:health": {
+					"value": 34,
+					"max": 34
+				}
+			},
+			"dogfight:agility_3": {
+				"minecraft:movement": {
+					"value": 0.285
+				}
+			},
+			"dogfight:resilience_3": {
+				"minecraft:knockback_resistance": {
+					"value": 0.1
+				}
+			},
+			"dogfight:vitality_4": {
+				"minecraft:health": {
+					"value": 37,
+					"max": 37
+				}
+			},
+			"dogfight:agility_4": {
+				"minecraft:movement": {
+					"value": 0.293
+				}
+			},
+			"dogfight:resilience_4": {
+				"minecraft:knockback_resistance": {
+					"value": 0.15
+				}
+			},
+			"dogfight:vitality_5": {
+				"minecraft:health": {
+					"value": 40,
+					"max": 40
+				}
+			},
+			"dogfight:agility_5": {
+				"minecraft:movement": {
+					"value": 0.3
+				}
+			},
+			"dogfight:resilience_5": {
+				"minecraft:knockback_resistance": {
+					"value": 0.2
+				}
+			},
+			"dogfight:vitality_6": {
+				"minecraft:health": {
+					"value": 42,
+					"max": 42
+				}
+			},
+			"dogfight:agility_6": {
+				"minecraft:movement": {
+					"value": 0.307
+				}
+			},
+			"dogfight:resilience_6": {
+				"minecraft:knockback_resistance": {
+					"value": 0.25
+				}
+			},
+			"dogfight:vitality_7": {
+				"minecraft:health": {
+					"value": 44,
+					"max": 44
+				}
+			},
+			"dogfight:agility_7": {
+				"minecraft:movement": {
+					"value": 0.315
+				}
+			},
+			"dogfight:resilience_7": {
+				"minecraft:knockback_resistance": {
+					"value": 0.3
+				}
+			},
+			"dogfight:vitality_8": {
+				"minecraft:health": {
+					"value": 46,
+					"max": 46
+				}
+			},
+			"dogfight:agility_8": {
+				"minecraft:movement": {
+					"value": 0.322
+				}
+			},
+			"dogfight:resilience_8": {
+				"minecraft:knockback_resistance": {
+					"value": 0.35
+				}
+			},
+			"dogfight:vitality_9": {
+				"minecraft:health": {
+					"value": 49,
+					"max": 49
+				}
+			},
+			"dogfight:agility_9": {
+				"minecraft:movement": {
+					"value": 0.33
+				}
+			},
+			"dogfight:resilience_9": {
+				"minecraft:knockback_resistance": {
+					"value": 0.4
+				}
+			},
+			"dogfight:vitality_10": {
+				"minecraft:health": {
+					"value": 52,
+					"max": 52
+				}
+			},
+			"dogfight:agility_10": {
+				"minecraft:movement": {
+					"value": 0.34
+				}
+			},
+			"dogfight:resilience_10": {
+				"minecraft:knockback_resistance": {
+					"value": 0.45
+				}
+			},
+			"dogfight:agility_0": {
+				"minecraft:movement": {
+					"value": 0.3
+				}
+			},
+			"dogfight:hold": {
+				"minecraft:movement": {
+					"value": 0
+				}
+			},
+			"dogfight:stay_slot": {
+				"minecraft:behavior.stay_while_sitting": {
+					"priority": 3
 				}
 			}
 		},
@@ -3141,8 +4061,14 @@
 				}
 			},
 			"dogfight:stood_up": {
+				"add": {
+					"component_groups": [
+						"dogfight:stay_slot"
+					]
+				},
 				"set_property": {
-					"dogfight:sitting": false
+					"dogfight:sitting": false,
+					"dogfight:released": false
 				}
 			},
 			"dogfight:start_fight": {
@@ -3153,6 +4079,1467 @@
 			"dogfight:calm_down": {
 				"set_property": {
 					"dogfight:state": 0
+				}
+			},
+			"dogfight:apply_genes": {
+				"sequence": [
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:vitality",
+							"operator": "==",
+							"value": 1
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:vitality_1",
+								"dogfight:vitality_2",
+								"dogfight:vitality_3",
+								"dogfight:vitality_4",
+								"dogfight:vitality_5",
+								"dogfight:vitality_6",
+								"dogfight:vitality_7",
+								"dogfight:vitality_8",
+								"dogfight:vitality_9",
+								"dogfight:vitality_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:vitality_1"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:vitality",
+							"operator": "==",
+							"value": 2
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:vitality_1",
+								"dogfight:vitality_2",
+								"dogfight:vitality_3",
+								"dogfight:vitality_4",
+								"dogfight:vitality_5",
+								"dogfight:vitality_6",
+								"dogfight:vitality_7",
+								"dogfight:vitality_8",
+								"dogfight:vitality_9",
+								"dogfight:vitality_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:vitality_2"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:vitality",
+							"operator": "==",
+							"value": 3
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:vitality_1",
+								"dogfight:vitality_2",
+								"dogfight:vitality_3",
+								"dogfight:vitality_4",
+								"dogfight:vitality_5",
+								"dogfight:vitality_6",
+								"dogfight:vitality_7",
+								"dogfight:vitality_8",
+								"dogfight:vitality_9",
+								"dogfight:vitality_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:vitality_3"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:vitality",
+							"operator": "==",
+							"value": 4
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:vitality_1",
+								"dogfight:vitality_2",
+								"dogfight:vitality_3",
+								"dogfight:vitality_4",
+								"dogfight:vitality_5",
+								"dogfight:vitality_6",
+								"dogfight:vitality_7",
+								"dogfight:vitality_8",
+								"dogfight:vitality_9",
+								"dogfight:vitality_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:vitality_4"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:vitality",
+							"operator": "==",
+							"value": 5
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:vitality_1",
+								"dogfight:vitality_2",
+								"dogfight:vitality_3",
+								"dogfight:vitality_4",
+								"dogfight:vitality_5",
+								"dogfight:vitality_6",
+								"dogfight:vitality_7",
+								"dogfight:vitality_8",
+								"dogfight:vitality_9",
+								"dogfight:vitality_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:vitality_5"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:vitality",
+							"operator": "==",
+							"value": 6
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:vitality_1",
+								"dogfight:vitality_2",
+								"dogfight:vitality_3",
+								"dogfight:vitality_4",
+								"dogfight:vitality_5",
+								"dogfight:vitality_6",
+								"dogfight:vitality_7",
+								"dogfight:vitality_8",
+								"dogfight:vitality_9",
+								"dogfight:vitality_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:vitality_6"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:vitality",
+							"operator": "==",
+							"value": 7
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:vitality_1",
+								"dogfight:vitality_2",
+								"dogfight:vitality_3",
+								"dogfight:vitality_4",
+								"dogfight:vitality_5",
+								"dogfight:vitality_6",
+								"dogfight:vitality_7",
+								"dogfight:vitality_8",
+								"dogfight:vitality_9",
+								"dogfight:vitality_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:vitality_7"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:vitality",
+							"operator": "==",
+							"value": 8
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:vitality_1",
+								"dogfight:vitality_2",
+								"dogfight:vitality_3",
+								"dogfight:vitality_4",
+								"dogfight:vitality_5",
+								"dogfight:vitality_6",
+								"dogfight:vitality_7",
+								"dogfight:vitality_8",
+								"dogfight:vitality_9",
+								"dogfight:vitality_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:vitality_8"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:vitality",
+							"operator": "==",
+							"value": 9
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:vitality_1",
+								"dogfight:vitality_2",
+								"dogfight:vitality_3",
+								"dogfight:vitality_4",
+								"dogfight:vitality_5",
+								"dogfight:vitality_6",
+								"dogfight:vitality_7",
+								"dogfight:vitality_8",
+								"dogfight:vitality_9",
+								"dogfight:vitality_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:vitality_9"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:vitality",
+							"operator": "==",
+							"value": 10
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:vitality_1",
+								"dogfight:vitality_2",
+								"dogfight:vitality_3",
+								"dogfight:vitality_4",
+								"dogfight:vitality_5",
+								"dogfight:vitality_6",
+								"dogfight:vitality_7",
+								"dogfight:vitality_8",
+								"dogfight:vitality_9",
+								"dogfight:vitality_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:vitality_10"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 0
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_0"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 1
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_1"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 2
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_2"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 3
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_3"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 4
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_4"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 5
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_5"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 6
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_6"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 7
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_7"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 8
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_8"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 9
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_9"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 10
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_10"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:resilience",
+							"operator": "==",
+							"value": 1
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:resilience_1",
+								"dogfight:resilience_2",
+								"dogfight:resilience_3",
+								"dogfight:resilience_4",
+								"dogfight:resilience_5",
+								"dogfight:resilience_6",
+								"dogfight:resilience_7",
+								"dogfight:resilience_8",
+								"dogfight:resilience_9",
+								"dogfight:resilience_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:resilience_1"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:resilience",
+							"operator": "==",
+							"value": 2
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:resilience_1",
+								"dogfight:resilience_2",
+								"dogfight:resilience_3",
+								"dogfight:resilience_4",
+								"dogfight:resilience_5",
+								"dogfight:resilience_6",
+								"dogfight:resilience_7",
+								"dogfight:resilience_8",
+								"dogfight:resilience_9",
+								"dogfight:resilience_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:resilience_2"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:resilience",
+							"operator": "==",
+							"value": 3
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:resilience_1",
+								"dogfight:resilience_2",
+								"dogfight:resilience_3",
+								"dogfight:resilience_4",
+								"dogfight:resilience_5",
+								"dogfight:resilience_6",
+								"dogfight:resilience_7",
+								"dogfight:resilience_8",
+								"dogfight:resilience_9",
+								"dogfight:resilience_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:resilience_3"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:resilience",
+							"operator": "==",
+							"value": 4
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:resilience_1",
+								"dogfight:resilience_2",
+								"dogfight:resilience_3",
+								"dogfight:resilience_4",
+								"dogfight:resilience_5",
+								"dogfight:resilience_6",
+								"dogfight:resilience_7",
+								"dogfight:resilience_8",
+								"dogfight:resilience_9",
+								"dogfight:resilience_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:resilience_4"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:resilience",
+							"operator": "==",
+							"value": 5
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:resilience_1",
+								"dogfight:resilience_2",
+								"dogfight:resilience_3",
+								"dogfight:resilience_4",
+								"dogfight:resilience_5",
+								"dogfight:resilience_6",
+								"dogfight:resilience_7",
+								"dogfight:resilience_8",
+								"dogfight:resilience_9",
+								"dogfight:resilience_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:resilience_5"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:resilience",
+							"operator": "==",
+							"value": 6
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:resilience_1",
+								"dogfight:resilience_2",
+								"dogfight:resilience_3",
+								"dogfight:resilience_4",
+								"dogfight:resilience_5",
+								"dogfight:resilience_6",
+								"dogfight:resilience_7",
+								"dogfight:resilience_8",
+								"dogfight:resilience_9",
+								"dogfight:resilience_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:resilience_6"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:resilience",
+							"operator": "==",
+							"value": 7
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:resilience_1",
+								"dogfight:resilience_2",
+								"dogfight:resilience_3",
+								"dogfight:resilience_4",
+								"dogfight:resilience_5",
+								"dogfight:resilience_6",
+								"dogfight:resilience_7",
+								"dogfight:resilience_8",
+								"dogfight:resilience_9",
+								"dogfight:resilience_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:resilience_7"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:resilience",
+							"operator": "==",
+							"value": 8
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:resilience_1",
+								"dogfight:resilience_2",
+								"dogfight:resilience_3",
+								"dogfight:resilience_4",
+								"dogfight:resilience_5",
+								"dogfight:resilience_6",
+								"dogfight:resilience_7",
+								"dogfight:resilience_8",
+								"dogfight:resilience_9",
+								"dogfight:resilience_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:resilience_8"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:resilience",
+							"operator": "==",
+							"value": 9
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:resilience_1",
+								"dogfight:resilience_2",
+								"dogfight:resilience_3",
+								"dogfight:resilience_4",
+								"dogfight:resilience_5",
+								"dogfight:resilience_6",
+								"dogfight:resilience_7",
+								"dogfight:resilience_8",
+								"dogfight:resilience_9",
+								"dogfight:resilience_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:resilience_9"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:resilience",
+							"operator": "==",
+							"value": 10
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:resilience_1",
+								"dogfight:resilience_2",
+								"dogfight:resilience_3",
+								"dogfight:resilience_4",
+								"dogfight:resilience_5",
+								"dogfight:resilience_6",
+								"dogfight:resilience_7",
+								"dogfight:resilience_8",
+								"dogfight:resilience_9",
+								"dogfight:resilience_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:resilience_10"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "bool_property",
+							"subject": "self",
+							"domain": "dogfight:hold"
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:hold"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:hold"
+							]
+						}
+					}
+				]
+			},
+			"dogfight:apply_agility": {
+				"sequence": [
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 0
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_0"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 1
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_1"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 2
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_2"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 3
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_3"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 4
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_4"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 5
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_5"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 6
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_6"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 7
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_7"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 8
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_8"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 9
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_9"
+							]
+						}
+					},
+					{
+						"filters": {
+							"test": "int_property",
+							"subject": "self",
+							"domain": "dogfight:agility",
+							"operator": "==",
+							"value": 10
+						},
+						"remove": {
+							"component_groups": [
+								"dogfight:agility_0",
+								"dogfight:agility_1",
+								"dogfight:agility_2",
+								"dogfight:agility_3",
+								"dogfight:agility_4",
+								"dogfight:agility_5",
+								"dogfight:agility_6",
+								"dogfight:agility_7",
+								"dogfight:agility_8",
+								"dogfight:agility_9",
+								"dogfight:agility_10"
+							]
+						},
+						"add": {
+							"component_groups": [
+								"dogfight:agility_10"
+							]
+						}
+					}
+				]
+			},
+			"dogfight:hold": {
+				"add": {
+					"component_groups": [
+						"dogfight:hold"
+					]
+				},
+				"set_property": {
+					"dogfight:hold": true
+				}
+			},
+			"dogfight:unhold": {
+				"sequence": [
+					{
+						"remove": {
+							"component_groups": [
+								"dogfight:hold"
+							]
+						},
+						"set_property": {
+							"dogfight:hold": false
+						}
+					},
+					{
+						"trigger": "dogfight:apply_agility"
+					}
+				]
+			},
+			"dogfight:release_sit": {
+				"sequence": [
+					{
+						"add": {
+							"component_groups": [
+								"dogfight:stay_slot"
+							]
+						}
+					},
+					{
+						"remove": {
+							"component_groups": [
+								"dogfight:stay_slot"
+							]
+						},
+						"set_property": {
+							"dogfight:released": true
+						}
+					}
+				]
+			},
+			"dogfight:end_release": {
+				"add": {
+					"component_groups": [
+						"dogfight:stay_slot"
+					]
+				},
+				"set_property": {
+					"dogfight:released": false
+				}
+			},
+			"dogfight:coat_pale": {
+				"remove": {
+					"component_groups": [
+						"minecraft:wolf_pale",
+						"minecraft:wolf_ashen",
+						"minecraft:wolf_black",
+						"minecraft:wolf_chestnut",
+						"minecraft:wolf_rusty",
+						"minecraft:wolf_snowy",
+						"minecraft:wolf_spotted",
+						"minecraft:wolf_striped",
+						"minecraft:wolf_woods"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"minecraft:wolf_pale"
+					]
+				}
+			},
+			"dogfight:coat_ashen": {
+				"remove": {
+					"component_groups": [
+						"minecraft:wolf_pale",
+						"minecraft:wolf_ashen",
+						"minecraft:wolf_black",
+						"minecraft:wolf_chestnut",
+						"minecraft:wolf_rusty",
+						"minecraft:wolf_snowy",
+						"minecraft:wolf_spotted",
+						"minecraft:wolf_striped",
+						"minecraft:wolf_woods"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"minecraft:wolf_ashen"
+					]
+				}
+			},
+			"dogfight:coat_black": {
+				"remove": {
+					"component_groups": [
+						"minecraft:wolf_pale",
+						"minecraft:wolf_ashen",
+						"minecraft:wolf_black",
+						"minecraft:wolf_chestnut",
+						"minecraft:wolf_rusty",
+						"minecraft:wolf_snowy",
+						"minecraft:wolf_spotted",
+						"minecraft:wolf_striped",
+						"minecraft:wolf_woods"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"minecraft:wolf_black"
+					]
+				}
+			},
+			"dogfight:coat_chestnut": {
+				"remove": {
+					"component_groups": [
+						"minecraft:wolf_pale",
+						"minecraft:wolf_ashen",
+						"minecraft:wolf_black",
+						"minecraft:wolf_chestnut",
+						"minecraft:wolf_rusty",
+						"minecraft:wolf_snowy",
+						"minecraft:wolf_spotted",
+						"minecraft:wolf_striped",
+						"minecraft:wolf_woods"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"minecraft:wolf_chestnut"
+					]
+				}
+			},
+			"dogfight:coat_rusty": {
+				"remove": {
+					"component_groups": [
+						"minecraft:wolf_pale",
+						"minecraft:wolf_ashen",
+						"minecraft:wolf_black",
+						"minecraft:wolf_chestnut",
+						"minecraft:wolf_rusty",
+						"minecraft:wolf_snowy",
+						"minecraft:wolf_spotted",
+						"minecraft:wolf_striped",
+						"minecraft:wolf_woods"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"minecraft:wolf_rusty"
+					]
+				}
+			},
+			"dogfight:coat_snowy": {
+				"remove": {
+					"component_groups": [
+						"minecraft:wolf_pale",
+						"minecraft:wolf_ashen",
+						"minecraft:wolf_black",
+						"minecraft:wolf_chestnut",
+						"minecraft:wolf_rusty",
+						"minecraft:wolf_snowy",
+						"minecraft:wolf_spotted",
+						"minecraft:wolf_striped",
+						"minecraft:wolf_woods"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"minecraft:wolf_snowy"
+					]
+				}
+			},
+			"dogfight:coat_spotted": {
+				"remove": {
+					"component_groups": [
+						"minecraft:wolf_pale",
+						"minecraft:wolf_ashen",
+						"minecraft:wolf_black",
+						"minecraft:wolf_chestnut",
+						"minecraft:wolf_rusty",
+						"minecraft:wolf_snowy",
+						"minecraft:wolf_spotted",
+						"minecraft:wolf_striped",
+						"minecraft:wolf_woods"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"minecraft:wolf_spotted"
+					]
+				}
+			},
+			"dogfight:coat_striped": {
+				"remove": {
+					"component_groups": [
+						"minecraft:wolf_pale",
+						"minecraft:wolf_ashen",
+						"minecraft:wolf_black",
+						"minecraft:wolf_chestnut",
+						"minecraft:wolf_rusty",
+						"minecraft:wolf_snowy",
+						"minecraft:wolf_spotted",
+						"minecraft:wolf_striped",
+						"minecraft:wolf_woods"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"minecraft:wolf_striped"
+					]
+				}
+			},
+			"dogfight:coat_woods": {
+				"remove": {
+					"component_groups": [
+						"minecraft:wolf_pale",
+						"minecraft:wolf_ashen",
+						"minecraft:wolf_black",
+						"minecraft:wolf_chestnut",
+						"minecraft:wolf_rusty",
+						"minecraft:wolf_snowy",
+						"minecraft:wolf_spotted",
+						"minecraft:wolf_striped",
+						"minecraft:wolf_woods"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"minecraft:wolf_woods"
+					]
 				}
 			}
 		}
