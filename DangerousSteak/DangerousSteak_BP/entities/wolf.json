@@ -2763,6 +2763,126 @@
 								"filters": {
 									"all_of": [
 										{
+											"test": "is_family",
+											"subject": "other",
+											"value": "player"
+										},
+										{
+											"test": "has_equipment",
+											"subject": "other",
+											"domain": "hand",
+											"value": "dogfight:novice_report"
+										}
+									]
+								},
+								"event": "dogfight:examine_request",
+								"target": "self"
+							},
+							"use_item": false,
+							"swing": true,
+							"interact_text": "action.interact.dogfight.examine"
+						},
+						{
+							"on_interact": {
+								"filters": {
+									"all_of": [
+										{
+											"test": "is_family",
+											"subject": "other",
+											"value": "player"
+										},
+										{
+											"test": "has_equipment",
+											"subject": "other",
+											"domain": "hand",
+											"value": "dogfight:apprentice_report"
+										}
+									]
+								},
+								"event": "dogfight:examine_request",
+								"target": "self"
+							},
+							"use_item": false,
+							"swing": true,
+							"interact_text": "action.interact.dogfight.examine"
+						},
+						{
+							"on_interact": {
+								"filters": {
+									"all_of": [
+										{
+											"test": "is_family",
+											"subject": "other",
+											"value": "player"
+										},
+										{
+											"test": "has_equipment",
+											"subject": "other",
+											"domain": "hand",
+											"value": "dogfight:journeyman_report"
+										}
+									]
+								},
+								"event": "dogfight:examine_request",
+								"target": "self"
+							},
+							"use_item": false,
+							"swing": true,
+							"interact_text": "action.interact.dogfight.examine"
+						},
+						{
+							"on_interact": {
+								"filters": {
+									"all_of": [
+										{
+											"test": "is_family",
+											"subject": "other",
+											"value": "player"
+										},
+										{
+											"test": "has_equipment",
+											"subject": "other",
+											"domain": "hand",
+											"value": "dogfight:expert_report"
+										}
+									]
+								},
+								"event": "dogfight:examine_request",
+								"target": "self"
+							},
+							"use_item": false,
+							"swing": true,
+							"interact_text": "action.interact.dogfight.examine"
+						},
+						{
+							"on_interact": {
+								"filters": {
+									"all_of": [
+										{
+											"test": "is_family",
+											"subject": "other",
+											"value": "player"
+										},
+										{
+											"test": "has_equipment",
+											"subject": "other",
+											"domain": "hand",
+											"value": "dogfight:master_report"
+										}
+									]
+								},
+								"event": "dogfight:examine_request",
+								"target": "self"
+							},
+							"use_item": false,
+							"swing": true,
+							"interact_text": "action.interact.dogfight.examine"
+						},
+						{
+							"on_interact": {
+								"filters": {
+									"all_of": [
+										{
 											"test": "has_equipment",
 											"subject": "self",
 											"domain": "armor",
@@ -4055,6 +4175,7 @@
 					"dogfight:team": 16
 				}
 			},
+			"dogfight:examine_request": {},
 			"dogfight:sat_down": {
 				"set_property": {
 					"dogfight:sitting": true

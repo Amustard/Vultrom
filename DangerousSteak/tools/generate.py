@@ -244,6 +244,27 @@ def interactions():
                 "interact_text": "action.interact.dogfight.collar",
             }
         )
+    # Report orders: anyone may ask for an examination of a tamed wolf. The item stays; the
+    # script (keeper.js) cancels the interaction and picks this wolf for the exam. The entry is
+    # here so touch screens show an "Examine" button.
+    for ident, _, _, _ in REPORTS:
+        out.append(
+            {
+                "on_interact": {
+                    "filters": {
+                        "all_of": [
+                            {"test": "is_family", "subject": "other", "value": "player"},
+                            {"test": "has_equipment", "subject": "other", "domain": "hand", "value": f"{NS}:{ident}"},
+                        ]
+                    },
+                    "event": f"{NS}:examine_request",
+                    "target": "self",
+                },
+                "use_item": False,
+                "swing": True,
+                "interact_text": "action.interact.dogfight.examine",
+            }
+        )
     return out
 
 
@@ -317,6 +338,7 @@ def patch_wolf(wolf):
     events[f"{NS}:fed_dangerous_steak"] = {"set_property": {STATE: 1}}
     for index, (color, _) in enumerate(COLORS):
         events[f"{NS}:collar_{color}"] = {"set_property": {TEAM: index + 1}}
+    events[f"{NS}:examine_request"] = {}
     events[f"{NS}:sat_down"] = {"set_property": {SITTING: True}}
     # The owner stood it up: whatever the horn did, the vanilla stay goal is back.
     events[f"{NS}:stood_up"] = {"add": {"component_groups": [f"{NS}:stay_slot"]}, "set_property": {SITTING: False, RELEASED: False}}
@@ -536,6 +558,7 @@ def main():
         "## Dangerous Steak addon",
         "action.interact.dogfight.feed_steak=Feed Dangerous Steak",
         "action.interact.dogfight.collar=Put On Collar",
+        "action.interact.dogfight.examine=Examine",
         "entity.dogfight:animal_keeper.name=Animal Keeper",
         "item.spawn_egg.entity.dogfight:animal_keeper.name=Animal Keeper Spawn Egg",
         "tile.dogfight:kennel_table.name=Kennel Table",

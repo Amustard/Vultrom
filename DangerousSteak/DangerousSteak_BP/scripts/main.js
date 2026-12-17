@@ -6,8 +6,8 @@
  * use up the item and fire dogfight:fed_dangerous_steak / dogfight:collar_<color>. A scan every
  * half second (brawl.js `plan`) shows skull bubbles over battle-ready dogs, starts fights
  * between standing enemy dogs, ends fights when no enemy is left and calms dogs whose 2-minute
- * rage ran out. While FIGHTING, the wolf's own nearest_attackable_target attacks every
- * fighting dog of another team.
+ * rage ran out. While FIGHTING, the wolf's own nearest_attackable_target chases every
+ * fighting dog of another team, and combat.js makes sure the bites land.
  *
  * Other parts: wolves.js (genes, breeding, strength and fatigue), keeper.js (Kennel Table,
  * Animal Keeper, examinations and report books), horn.js (Battle Horn), dogstate.js (sitting,
@@ -29,6 +29,7 @@ import {
 	stateOf,
 	unhold
 } from "./dogstate.js";
+import { tickCombat } from "./combat.js";
 import "./horn.js";
 import { scanOrders, scanTables, tickExams } from "./keeper.js";
 import { WOLF, actionBar, forEachDimension, particles, safe, sound, tellNear, valid } from "./util.js";
@@ -207,3 +208,4 @@ system.runInterval(() => {
 }, 40);
 
 system.runInterval(() => safe(tickExams), 2);
+system.runInterval(() => safe(tickCombat), 5);

@@ -1,7 +1,8 @@
 /**
  * Animal Keeper: Kennel Tables turn nearby unemployed villagers into Animal Keepers, and a
- * report bought from a Keeper (vanilla trade screen) becomes an examination of the wolf the
- * buyer holds on a lead. A few seconds later the Keeper drops a signed written book.
+ * report bought from a Keeper (vanilla trade screen) becomes an examination of a wolf. The buyer
+ * picks the wolf by using the report on it (both wolves for the Master Report), or by holding it
+ * on a lead near the Keeper. A few seconds later the Keeper drops a signed written book.
  *
  * Bedrock add-ons can't register a vanilla profession or job site, so a Kennel Table with no
  * Keeper of its own nearby claims the closest unemployed adult villager within 8 blocks by
@@ -40,6 +41,8 @@ const KEEPER_RANGE = 32;
 const EXAM_TICKS = 100;
 const SHOP_RANGE = 8;
 const LEAD_RANGE = 12;
+/** A wolf picked with a report can be brought to a Keeper within 5 minutes. */
+const PICK_TICKS = 5 * 60 * 20;
 const NAMES = [
 	"Alder", "Bramble", "Cobb", "Dunstan", "Elric", "Fenwick", "Garth", "Hob", "Ivo", "Jory", "Kester", "Lark",
 	"Merrit", "Nils", "Osric", "Perrin", "Quill", "Rowan", "Silas", "Tobin", "Ulric", "Wendel", "Yarrow", "Zeb"
@@ -132,9 +135,10 @@ function employ(villager, tableKey, tableCenter) {
 
 // ---------- Examinations ----------
 
-/** keeper id → exam session; player id → keeper id. */
+/** keeper id → exam session; player id → keeper id; player id → wolves picked with a report. */
 const exams = new Map();
 const examByPlayer = new Map();
+const picks = new Map();
 const hintTick = new Map();
 
 function hint(player, text) {
@@ -144,12 +148,16 @@ function hint(player, text) {
 	actionBar(player, text);
 }
 
-function findOrder(player) {
+/** A report order in the player's inventory: the held one first, else any (of this kind). */
+function findOrder(player, itemId) {
 	const inv = safe(() => player.getComponent("minecraft:inventory").container);
 	if (!inv) return undefined;
-	for (let slot = 0; slot < inv.size; slot++) {
-		const stack = inv.getItem(slot);
-		if (stack && REPORT_KINDS[stack.typeId]) return { inv, slot, stack };
+	const wanted = (stack) => stack && (itemId ? stack.typeId === itemId : !!REPORT_KINDS[stack.typeId]);
+	const held = safe(() => player.selectedSlotIndex);
+	const slots = [...(typeof held === "number" ? [held] : []), ...Array.from({ length: inv.size }, (_, i) => i)];
+	for (const slot of slots) {
+		const stack = safe(() => inv.getItem(slot));
+		if (wanted(stack)) return { inv, slot, stack };
 	}
 	return undefined;
 }
@@ -168,40 +176,133 @@ function giveBack(player, itemId) {
 	if (left) safe(() => player.dimension.spawnItem(left, player.location));
 }
 
-/** Tamed wolves within reach that this player holds on a lead. */
+/** Is this lead held by this player? Checked several ways, since the holder id is not always comparable. */
+function heldBy(wolf, player) {
+	const leash = safe(() => wolf.getComponent("minecraft:leashable"));
+	if (!leash) return false;
+	const holder = safe(() => leash.leashHolder);
+	if (holder) {
+		if (safe(() => holder.id) === player.id) return true;
+		return safe(() => holder.typeId) === "minecraft:player" && distance(holder.location, player.location) < 0.5;
+	}
+	const holderId = safe(() => leash.leashHolderEntityId);
+	if (holderId !== undefined) return String(holderId) === String(player.id);
+	return safe(() => leash.isLeashed) === true; // leashed, holder unknown: count it
+}
+
+/** Wolves within reach that this player holds on a lead. */
 function leashedWolves(player) {
-	return (safe(() => player.dimension.getEntities({ type: WOLF, location: player.location, maxDistance: LEAD_RANGE })) ?? []).filter(
-		(w) => isTamed(w) && safe(() => w.getComponent("minecraft:leashable")?.leashHolderEntityId) === player.id
+	return (safe(() => player.dimension.getEntities({ type: WOLF, location: player.location, maxDistance: LEAD_RANGE })) ?? []).filter((w) =>
+		heldBy(w, player)
 	);
 }
 
-/** Every 10 ticks: players carrying a report order near a Keeper get their wolf examined. */
+const nameOf = (wolf) => displayName(wolf, "the wolf");
+/** "Novice Report" etc.: the order's name in the trade screen. */
+const orderName = (info) => info.kind[0].toUpperCase() + info.kind.slice(1) + " Report";
+
+function keeperNear(player) {
+	return safe(() => player.dimension.getEntities({ type: KEEPER, location: player.location, maxDistance: SHOP_RANGE, closest: 1 })[0]);
+}
+
+/** The wolves for an exam, or a reason they can't be examined yet. */
+function pickedWolves(player, itemId, t) {
+	const pick = picks.get(player.id);
+	if (!pick || pick.itemId !== itemId || t - pick.tick > PICK_TICKS) return undefined;
+	const wolves = pick.wolves.filter((w) => valid(w));
+	if (wolves.length !== REPORT_KINDS[itemId].wolves) return undefined;
+	return wolves;
+}
+
+/** Report used on a wolf: pick it, and start right away if a Keeper is near. */
+function useReportOn(player, wolf, itemId) {
+	const info = REPORT_KINDS[itemId];
+	if (!info || !valid(wolf)) return;
+	const t = system.currentTick;
+	if (examByPlayer.has(player.id)) {
+		actionBar(player, "§eThe Animal Keeper is still examining your wolf.");
+		return;
+	}
+	let wolves = [wolf];
+	if (info.wolves === 2) {
+		const pick = picks.get(player.id);
+		const first = pick && pick.itemId === itemId && t - pick.tick <= PICK_TICKS ? pick.wolves[0] : undefined;
+		if (!first || !valid(first) || first.id === wolf.id || pick.wolves.length !== 1) {
+			picks.set(player.id, { itemId, wolves: [wolf], tick: t });
+			sound(wolf, "item.book.page_turn");
+			actionBar(player, `§a${nameOf(wolf)} chosen.§r Now use the ${orderName(info)} on the second wolf.`);
+			return;
+		}
+		wolves = [first, wolf];
+	}
+	picks.set(player.id, { itemId, wolves, tick: t });
+	sound(wolf, "item.book.page_turn");
+	particles(wolf, "minecraft:villager_happy", 2, 0.3, 0.8);
+	if (!tryStart(player, itemId, wolves)) {
+		actionBar(player, `§a${wolves.map(nameOf).join(" and ")} chosen.§r Bring ${wolves.length === 2 ? "them" : "it"} to an Animal Keeper.`);
+	}
+}
+
+/** Starts an exam if a free Keeper is near and the player still has the order. */
+function tryStart(player, itemId, wolves) {
+	const keeper = keeperNear(player);
+	if (!keeper) return false;
+	if (exams.has(keeper.id)) {
+		hint(player, "§eThe Animal Keeper is busy with another wolf.");
+		return true;
+	}
+	if (!wolves.every((w) => valid(w) && distance(w.location, keeper.location) <= LEAD_RANGE + 4)) {
+		hint(player, "§eBring the wolf closer to the Animal Keeper.");
+		return true;
+	}
+	const order = findOrder(player, itemId);
+	if (!order) return false;
+	takeOne(order);
+	picks.delete(player.id);
+	startExam(player, keeper, wolves, itemId);
+	return true;
+}
+
+// Using a report on a wolf picks it. Cancelled so the wolf doesn't sit and the item stays.
+world.beforeEvents.playerInteractWithEntity.subscribe((ev) => {
+	const itemId = ev.itemStack?.typeId;
+	if (!itemId || !REPORT_KINDS[itemId] || ev.target?.typeId !== WOLF) return;
+	ev.cancel = true;
+	const { player, target } = ev;
+	system.run(() => useReportOn(player, target, itemId));
+});
+
+/** Every 10 ticks: players near a Keeper with a picked or leashed wolf get it examined. */
 export function scanOrders() {
+	const t = system.currentTick;
 	for (const player of world.getAllPlayers()) {
 		if (examByPlayer.has(player.id)) continue;
 		const order = findOrder(player);
 		if (!order) continue;
-		const keeper = safe(() => player.dimension.getEntities({ type: KEEPER, location: player.location, maxDistance: SHOP_RANGE, closest: 1 })[0]);
-		if (!keeper) continue;
-		if (exams.has(keeper.id)) {
-			hint(player, "§eThe Animal Keeper is busy with another wolf.");
+		const itemId = order.stack.typeId;
+		const info = REPORT_KINDS[itemId];
+		const picked = pickedWolves(player, itemId, t);
+		const keeper = keeperNear(player);
+		if (!keeper) {
+			const heldNow = safe(() => player.getComponent("minecraft:inventory").container.getItem(player.selectedSlotIndex))?.typeId;
+			if (heldNow === itemId && !picked) hint(player, `§7Use the ${orderName(info)} on ${info.wolves === 2 ? "two wolves" : "a wolf"} to have ${info.wolves === 2 ? "them" : "it"} examined by an Animal Keeper.`);
 			continue;
 		}
-		const info = REPORT_KINDS[order.stack.typeId];
+		if (picked) {
+			tryStart(player, itemId, picked);
+			continue;
+		}
 		const wolves = leashedWolves(player);
-		if (wolves.length !== info.wolves) {
-			hint(
-				player,
-				info.wolves === 2
-					? "§eHold the two wolves to compare on leads near the Animal Keeper."
-					: wolves.length === 0
-						? "§eHold the wolf to examine on a lead near the Animal Keeper."
-						: "§eHold only the wolf to examine on a lead."
-			);
+		if (wolves.length === info.wolves) {
+			tryStart(player, itemId, wolves);
 			continue;
 		}
-		takeOne(order);
-		startExam(player, keeper, wolves, order.stack.typeId);
+		hint(
+			player,
+			info.wolves === 2
+				? "§eUse the Master Report on both wolves (or hold both on leads) near the Animal Keeper."
+				: "§eUse the report on the wolf to examine (or hold only that wolf on a lead) near the Animal Keeper."
+		);
 	}
 }
 

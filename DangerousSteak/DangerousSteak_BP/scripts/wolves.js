@@ -157,6 +157,10 @@ function markCombat(id, tick) {
 	combat.set(id, c);
 }
 
+/** wolf id → tick it last bit another wolf (any bite: vanilla AI or combat.js). */
+const lastBite = new Map();
+export const lastBiteOf = (id) => lastBite.get(id) ?? -Infinity;
+
 export function isFatigued(wolf) {
 	return (combat.get(wolf.id)?.fatiguedUntil ?? 0) > system.currentTick;
 }
@@ -170,6 +174,7 @@ world.beforeEvents.entityHurt.subscribe((ev) => {
 		if ((combat.get(attacker.id)?.fatiguedUntil ?? 0) > tick) factor *= FATIGUE_DAMAGE;
 		ev.damage = ev.damage * factor;
 		markCombat(attacker.id, tick);
+		if (ev.hurtEntity?.typeId === WOLF) lastBite.set(attacker.id, tick);
 	}
 	if (ev.hurtEntity?.typeId === WOLF) markCombat(ev.hurtEntity.id, tick);
 });
@@ -179,7 +184,10 @@ export function tickFatigue() {
 	const tick = system.currentTick;
 	for (const [id, c] of combat) {
 		if (tick - c.last > 60) {
-			if (c.fatiguedUntil <= tick) combat.delete(id);
+			if (c.fatiguedUntil <= tick) {
+				combat.delete(id);
+				lastBite.delete(id);
+			}
 			else c.ticks = 0;
 			continue;
 		}

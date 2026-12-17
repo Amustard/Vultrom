@@ -12,9 +12,9 @@ A separate addon from Vultrom: its own packs, its own UUIDs and its own download
 
 | File | What |
 |------|------|
-| **[DangerousSteak-1.1.0.mcaddon](./dist/DangerousSteak-1.1.0.mcaddon)** | Both packs (easiest) |
-| [DangerousSteak_BP-1.1.0.mcpack](./dist/DangerousSteak_BP-1.1.0.mcpack) | Behavior pack only |
-| [DangerousSteak_RP-1.1.0.mcpack](./dist/DangerousSteak_RP-1.1.0.mcpack) | Resource pack only |
+| **[DangerousSteak-1.1.1.mcaddon](./dist/DangerousSteak-1.1.1.mcaddon)** | Both packs (easiest) |
+| [DangerousSteak_BP-1.1.1.mcpack](./dist/DangerousSteak_BP-1.1.1.mcpack) | Behavior pack only |
+| [DangerousSteak_RP-1.1.1.mcpack](./dist/DangerousSteak_RP-1.1.1.mcpack) | Resource pack only |
 
 Requires Minecraft Bedrock **1.26.50 or newer**. No experiments are needed. Double-click the `.mcaddon`, then turn on **Dangerous Steak Behavior** and **Dangerous Steak Resources** in the world's settings. It works alongside Vultrom.
 
@@ -35,7 +35,7 @@ The Animal Keeper also sells collars, the Dangerous Steak and the Battle Horn at
 
 1. **Collars** are cosmetic. As the dog's owner, use a Collar on your adult tamed dog to change its collar color. The Collar is used up, except in creative.
 2. **Dangerous Steak:** as the owner, feed it to an adult tamed dog. The dog becomes **battle-ready**: it shows **skull bubbles** instead of hearts for **2 minutes**. Feeding it again restarts the 2 minutes.
-3. Two battle-ready dogs within 24 blocks of each other **start fighting**. The skull bubbles stop and they **fight to the death**. While it's fighting, a dog won't sit or take anything, and it won't teleport back to you.
+3. Two battle-ready dogs within 24 blocks of each other **start fighting**. The skull bubbles stop and they **fight to the death**: they chase each other with the normal wolf AI, leap at each other, and bite about once a second (Strength changes how hard). A fight between two average dogs lasts around 10–20 seconds. While it's fighting, a dog won't sit or take anything, and it won't teleport back to you.
 4. A dog fed while **sitting** stays battle-ready but waits. It joins in once you stand it up, if that happens before the 2 minutes run out.
 5. **Teams:** dogs with the **same Collar color** are teammates and never fight each other. Dogs with **different Collar colors** fight, so 2 red-collar dogs against 2 blue-collar dogs is a 2-on-2. A dog that never got a Collar (it still has the plain red collar it was tamed with) is on no team and fights every other dog. If you dye a collared dog's collar with plain dye, its team changes to the new color.
 6. A fight ends for a dog when no enemy dog is still fighting within 48 blocks, usually because the enemies are dead. The winners calm down. A battle-ready dog that finds no opponent in 2 minutes calms down too, with a smoke puff and a whine.
@@ -87,7 +87,10 @@ Gene 5 matches a vanilla tamed wolf. Genes only take effect once a wolf is tamed
 
   Other trades: bones for emeralds, leads, cooked beef, red/blue/yellow/green Collars, armadillo scutes for emeralds, wolf armor, rabbit stew (a recovery meal), Dangerous Steak and the Battle Horn.
 
-- **To get an examination:** buy the report, put **the wolf to examine on a lead** (two wolves for the Master Report), and stand near the Keeper. The lead is how he knows which wolf you mean when several are around. He stops, looks the wolf over for about 5 seconds (villager and wolf sounds, page turning, sparkles), then drops a **signed written book**. If the wolf leaves or dies first, you get the report order back.
+- **To get an examination:** buy the report, then **use the report on the wolf** you want examined (tap or right-click the wolf while holding the report; the button says **Examine**). For the Master Report, use it on both wolves, one after the other. The report isn't used up by the click, and the wolf doesn't sit.
+  - Near the Keeper (within 8 blocks), the exam starts right away. Anywhere else, the wolf is chosen, and the exam starts once you bring it to a Keeper (within 5 minutes).
+  - Holding the wolf on a lead near the Keeper also works.
+- During the exam, the Keeper stops, looks the wolf over for about 5 seconds (villager and wolf sounds, page turning, sparkles), then drops a **signed written book**. If the wolf leaves or dies first, you get the report order back.
 - Reports describe genes in words, not numbers: **Exceptional** (10), **Strong** (8–9), **Above Average** (6–7), **Average** (4–5), **Below Average** (3), **Weak** (1–2). Example: *"Fenrir — Genetic Examination / Generation: III / Strength: Exceptional / Vitality: Above Average / …"*.
 - A report is an ordinary written book: keep it, trade it, put it on a lectern. Its last page is the Keeper's signature: his name, his keeper code (`AK-xxxx`), the day, and a **seal**. The seal is a code made from a secret stored in the world, the Keeper, the wolf and the time.
   - Players can write a book that *says* anything. But they can't give it the item lore under the title ("Sealed by Hob, Animal Keeper", "Seal 1A2B-3C4D"), and they can't produce a seal that matches.
@@ -99,7 +102,7 @@ Report prices, the other trades and their levels are tables at the top of `tools
 
 ## Not yet tested in game
 
-Everything here is checked by `tools/test.mjs`: the pack files, and all scripts running against a mock of the Script API, with the wolf's own events from `wolf.json`. **None of it has been played in Minecraft yet.** These parts depend on game behavior the tests can't confirm:
+Everything here is checked by `tools/test.mjs`: the pack files, and all scripts running against a mock of the Script API, with the wolf's own events from `wolf.json`. Version 1.1.0 was tried in game: dogs chased each other but rarely bit, and the Keeper didn't find leashed wolves. 1.1.1 fixes both (script-driven bites; use the report on the wolf), but **1.1.1 itself hasn't been played yet.** These parts depend on game behavior the tests can't confirm:
 
 - **Horn on dogs sat the ordinary way.** Bedrock gives add-ons no way to stand up a sitting wolf. For these dogs, the horn removes the wolf's "stay while sitting" goal and the resource pack draws the dog standing. If this doesn't free the dog in game, battle stay (which the addon controls fully) still works.
 - **Parents.** Bedrock doesn't tell scripts who a puppy's parents are, so the two nearest grown tamed wolves (within 8 blocks) count as the parents. Breed away from other tamed wolves for accurate pedigrees.
@@ -129,7 +132,7 @@ The skull bubble (`DangerousSteak_RP/textures/particle/dogfight_skull.png`, 8×8
 | Path | Role |
 |------|------|
 | `DangerousSteak_BP/` | Behavior pack: items, recipes, `entities/wolf.json`, `entities/animal_keeper.json`, `blocks/kennel_table.json`, `trading/`, `scripts/` |
-| `DangerousSteak_BP/scripts/` | `main.js` (feeding, collars, battle stay, the fight scan), `brawl.js` (fight and team rules), `dogstate.js` (sitting and state changes), `genetics.js` (gene rules), `wolves.js` (genes in the world, breeding, bite strength, fatigue), `keeper.js` (Kennel Tables, hiring, examinations), `reports.js` (report text), `horn.js` (Battle Horn), `util.js` |
+| `DangerousSteak_BP/scripts/` | `main.js` (feeding, collars, battle stay, the fight scan), `brawl.js` (fight and team rules), `combat.js` (bites and leaps in a fight), `dogstate.js` (sitting and state changes), `genetics.js` (gene rules), `wolves.js` (genes in the world, breeding, bite strength, fatigue), `keeper.js` (Kennel Tables, hiring, examinations), `reports.js` (report text), `horn.js` (Battle Horn), `util.js` |
 | `DangerousSteak_RP/` | Resource pack: textures, the skull particle, the Animal Keeper's model, render controller and sounds, the Kennel Table model, the wolf sitting-pose override, text |
 | `art/` | Full-size source art (not in the packs) |
 | `vanilla/` | Mojang's wolf from [bedrock-samples](https://github.com/Mojang/bedrock-samples) (v1.26.70.3), and Vultrom's Jeweler (a `villager_v2` copy); inputs for `generate.py` |
@@ -163,6 +166,7 @@ The skull bubble (`DangerousSteak_RP/textures/particle/dogfight_skull.png`, 8×8
 - **Script** (`@minecraft/server` 2.10.0, timings are in ticks):
   - **Every 10:** the fight scan (wolves tagged `dogfight_active`: skulls, starting and ending fights, the 2-minute timeout stored in world ticks so it survives a reload), examination orders and fatigue.
   - **Every 40:** genes (new wolves, and effects for tamed ones) and Kennel Tables (hiring).
+  - **Every 5:** fighting dogs next to an enemy bite (4 damage dealt as the dog's attack, so Strength, fatigue and the victim's retaliation all apply); dogs a few blocks away leap at it.
   - **Every 2:** running examinations.
 - **Saved data:**
   - **On each wolf (dynamic properties):** registry number, generation, lineage, mutations, last bred time and owner.

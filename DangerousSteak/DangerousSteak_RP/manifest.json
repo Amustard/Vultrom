@@ -2,16 +2,16 @@
 	"format_version": 2,
 	"header": {
 		"name": "Dangerous Steak Resources",
-		"description": "Dangerous Steak v1.1.0 — textures, models and sounds for the steak, collars, Animal Keeper, Kennel Table and Battle Horn.",
+		"description": "Dangerous Steak v1.1.1 — textures, models and sounds for the steak, collars, Animal Keeper, Kennel Table and Battle Horn.",
 		"uuid": "21927fef-c001-4e6c-88b3-ce237e21c896",
-		"version": [1, 1, 0],
+		"version": [1, 1, 1],
 		"min_engine_version": [1, 26, 50]
 	},
 	"modules": [
 		{
 			"type": "resources",
 			"uuid": "151e8a07-2d93-48e3-bfc9-e3cc57630b9e",
-			"version": [1, 1, 0]
+			"version": [1, 1, 1]
 		}
 	],
 	"metadata": {

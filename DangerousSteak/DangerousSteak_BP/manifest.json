@@ -2,29 +2,29 @@
 	"format_version": 2,
 	"header": {
 		"name": "Dangerous Steak Behavior",
-		"description": "Dangerous Steak v1.1.0 — dog fights with collar teams, wolf genetics and breeding, the Animal Keeper and the Battle Horn.",
+		"description": "Dangerous Steak v1.1.1 — dog fights with collar teams, wolf genetics and breeding, the Animal Keeper and the Battle Horn.",
 		"uuid": "ddeb07db-a2f4-4e75-97f1-18490eb8eaf3",
-		"version": [1, 1, 0],
+		"version": [1, 1, 1],
 		"min_engine_version": [1, 26, 50]
 	},
 	"modules": [
 		{
 			"type": "data",
 			"uuid": "210acbd6-136d-4f10-be7b-1315dc17cf6d",
-			"version": [1, 1, 0]
+			"version": [1, 1, 1]
 		},
 		{
 			"type": "script",
 			"language": "javascript",
 			"uuid": "9398b5fd-0a63-4d6c-b58e-22cb46b472b7",
-			"version": [1, 1, 0],
+			"version": [1, 1, 1],
 			"entry": "scripts/main.js"
 		}
 	],
 	"dependencies": [
 		{
 			"uuid": "21927fef-c001-4e6c-88b3-ce237e21c896",
-			"version": [1, 1, 0]
+			"version": [1, 1, 1]
 		},
 		{
 			"module_name": "@minecraft/server",

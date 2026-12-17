@@ -180,7 +180,15 @@ await check("wolf.json: feed and collar interactions come first and are owner-on
 		assert.equal(it.use_item, true);
 		assert.ok(WOLF.events[it.on_interact.event], `no event ${it.on_interact.event}`);
 	}
-	assert.equal(list.length, 20, "vanilla armor interactions kept");
+	const exams = list.slice(17, 22);
+	assert.deepEqual(exams.map((x) => x.on_interact.filters.all_of[1].value), REPORTS, "an Examine button for each report");
+	for (const x of exams) {
+		assert.equal(x.use_item, false, "the report isn't used up by the click");
+		assert.equal(x.on_interact.event, "dogfight:examine_request");
+		assert.ok(WOLF.events["dogfight:examine_request"]);
+	}
+	assert.match(LANG, /^action\.interact\.dogfight\.examine=Examine$/m);
+	assert.equal(list.length, 25, "vanilla armor interactions kept");
 });
 
 await check("wolf.json: gene groups match genetics.js", () => {
@@ -582,6 +590,27 @@ class Entity {
 	remove() {
 		this.alive = false;
 	}
+	get isOnGround() {
+		return true;
+	}
+	applyImpulse(v) {
+		(this.impulses ??= []).push(v);
+	}
+	applyKnockback(h, v) {
+		(this.knockbacks ??= []).push([h, v]);
+	}
+	applyDamage(amount, opts = {}) {
+		const health = this.components["minecraft:health"];
+		if (!health || !this.alive) return false;
+		const ev = { damage: amount, cancel: false, damageSource: { cause: opts.cause, damagingEntity: opts.damagingEntity }, hurtEntity: this };
+		emit("entityHurt", ev);
+		if (ev.cancel || ev.damage <= 0) return false;
+		if (this.refuseAttacksFrom === opts.damagingEntity) return false;
+		health.currentValue -= ev.damage;
+		(this.hurts ??= []).push(ev.damage);
+		if (health.currentValue <= 0) this.alive = false;
+		return true;
+	}
 	triggerEvent() {}
 }
 
@@ -655,6 +684,7 @@ class Player extends Entity {
 		this.components["minecraft:inventory"] = { container: this.inventory };
 		this.onScreenDisplay = { setActionBar: (t) => log.actionbars.push([this.name, t]) };
 		this.cooldowns = {};
+		this.selectedSlotIndex = 0;
 	}
 	startItemCooldown(cat, ticks) {
 		this.cooldowns[cat] = ticks;
@@ -667,7 +697,7 @@ class Player extends Entity {
 		return wolves;
 	}
 	leash(...wolves) {
-		for (const w of wolves) w.components["minecraft:leashable"].leashHolderEntityId = this.id;
+		for (const w of wolves) Object.assign(w.components["minecraft:leashable"], { isLeashed: true, leashHolder: this, leashHolderEntityId: this.id });
 	}
 	blow() {
 		emit("itemUse", { source: this, itemStack: new ItemStack("dogfight:battle_horn") });
@@ -791,8 +821,8 @@ const skullsDuring = (ticks) => {
 	return log.particles.filter((x) => x === "dogfight:skull").length;
 };
 
-await check("main: intervals are 2, 10 and 40 ticks", () => {
-	assert.deepEqual(intervals.map((i) => i.ticks).sort((a, b) => a - b), [2, 10, 40]);
+await check("main: intervals are 2, 5, 10 and 40 ticks", () => {
+	assert.deepEqual(intervals.map((i) => i.ticks).sort((a, b) => a - b), [2, 5, 10, 40]);
 });
 
 await check("main: feeding one dog enrages it with skull bubbles and records its owner", () => {
@@ -1061,7 +1091,8 @@ await check("breeding: the puppy inherits from the two nearest parents, with lin
 	step(3);
 	const notes = JSON.parse(pup2.dyn["dogfight:mutations"]);
 	assert.ok(notes.some((n) => n.kind === "strain"));
-	assert.ok(GENES.reduce((s, g) => s + pup2.props[`dogfight:${g}`], 0) < 30, "worse than both parents");
+	const belowBoth = GENES.filter((g) => pup2.props[`dogfight:${g}`] < 6).length;
+	assert.ok(belowBoth >= 2, `genes worse than both parents: ${belowBoth} of 5`); // each gene: 95%
 	// A grandchild knows its grandparents.
 	pup2.components["minecraft:is_baby"] = undefined;
 	p.adopt(pup2);
@@ -1149,7 +1180,7 @@ await check("exam: the master report compares two leashed wolves; one wolf is no
 	p.inventory.addItem(new ItemStack("dogfight:master_report"));
 	p.leash(fenrir);
 	step(10);
-	assert.match(p.lastBar(), /two wolves/);
+	assert.match(p.lastBar(), /both wolves/);
 	p.leash(luna);
 	step(120);
 	const book = log.drops.at(-1)?.stack;
@@ -1171,6 +1202,127 @@ await check("exam: if the wolf leaves, the order comes back", () => {
 	assert.match(p.lastBar(), /returned/);
 	step(200);
 	assert.equal(log.drops.length, 0);
+});
+
+
+function fightScene(gapX) {
+	const s = scene();
+	const [a] = s.p.adopt(s.wolf(0));
+	const [b] = s.q.adopt(s.wolf(gapX));
+	step(40); // genes rolled and applied
+	a.interact(s.p, "dogfight:dangerous_steak");
+	b.interact(s.q, "dogfight:dangerous_steak");
+	step(10);
+	assert.equal(state(a), FIGHTING);
+	assert.equal(state(b), FIGHTING);
+	return { ...s, a, b };
+}
+
+await check("fight: dogs side by side bite each other about once a second until one dies", () => {
+	const { a, b } = fightScene(1.5);
+	step(100);
+	assert.ok((a.hurts?.length ?? 0) >= 3 && (b.hurts?.length ?? 0) >= 3, `bites in 5 s: ${a.hurts?.length}, ${b.hurts?.length}`);
+	const allowed = new Set(STRENGTH_DAMAGE.flatMap((f) => [4 * f, 4 * f * genetics.FATIGUE_DAMAGE]).map((x) => x.toFixed(4)));
+	for (const d of [...a.hurts, ...b.hurts]) assert.ok(allowed.has(d.toFixed(4)), `bite ${d} scaled by Strength`);
+	let t = 0;
+	while (a.alive && b.alive && t < 1200) {
+		step(5);
+		t += 5;
+	}
+	assert.ok(!a.alive || !b.alive, "a fight to the death within a minute");
+	const winner = a.alive ? a : b;
+	step(10);
+	assert.equal(state(winner), CALM);
+});
+
+await check("fight: a dog a few blocks away leaps at its enemy", () => {
+	const { a, b } = fightScene(5);
+	step(10);
+	assert.ok(a.impulses?.length > 0 && a.impulses[0].x > 0, "a leaps toward +x");
+	assert.ok(b.impulses?.length > 0 && b.impulses[0].x < 0, "b leaps toward -x");
+	assert.equal(a.hurts, undefined, "no bites from 5 blocks");
+});
+
+await check("fight: if the game refuses an attack between two pets, the bite still lands", () => {
+	const { a, b } = fightScene(1.5);
+	b.refuseAttacksFrom = a;
+	a.refuseAttacksFrom = b;
+	step(60);
+	assert.ok(a.hurts?.length >= 2 && b.hurts?.length >= 2);
+});
+
+await check("fight: calm dogs and teammates are never bitten", () => {
+	const s = scene();
+	const [r1, r2, calm] = s.p.adopt(s.wolf(0), s.wolf(1), s.wolf(0.5));
+	const [blue] = s.q.adopt(s.wolf(20));
+	for (const w of [r1, r2]) w.interact(s.p, "dogfight:red_collar");
+	blue.interact(s.q, "dogfight:blue_collar");
+	for (const w of [r1, r2]) w.interact(s.p, "dogfight:dangerous_steak");
+	blue.interact(s.q, "dogfight:dangerous_steak");
+	step(60);
+	assert.equal(state(r1), FIGHTING);
+	assert.equal(r1.hurts, undefined);
+	assert.equal(r2.hurts, undefined);
+	assert.equal(calm.hurts, undefined);
+});
+
+await check("exam: use the report on the wolf next to the Keeper", () => {
+	const { p, fenrir } = keeperScene();
+	p.inventory.addItem(new ItemStack("dogfight:apprentice_report"));
+	assert.equal(fenrir.interact(p, "dogfight:apprentice_report"), false, "the click is ours: the wolf doesn't sit");
+	assert.equal(fenrir.props["dogfight:sitting"], false);
+	flush();
+	assert.equal(p.inventory.slots[0], undefined, "order used");
+	assert.match(p.lastBar(), /examines Fenrir/);
+	step(110);
+	assert.equal(log.drops.at(-1)?.stack.book.title, "Physical Report");
+});
+
+await check("exam: pick the wolf anywhere, then bring it to the Keeper", () => {
+	const { p, keeper, fenrir } = keeperScene();
+	keeper.location = { x: 60, y: 64, z: 3 };
+	p.inventory.addItem(new ItemStack("dogfight:novice_report"));
+	step(10);
+	assert.match(p.lastBar(), /Use the Novice Report on a wolf/);
+	fenrir.interact(p, "dogfight:novice_report");
+	flush();
+	assert.match(p.lastBar(), /Fenrir chosen.*Bring it to an Animal Keeper/);
+	assert.ok(p.inventory.slots[0], "order kept until the exam starts");
+	step(20);
+	assert.equal(log.drops.length, 0);
+	p.location = { x: 57, y: 64, z: 3 };
+	fenrir.location = { x: 58, y: 64, z: 1 };
+	step(10);
+	assert.equal(p.inventory.slots[0], undefined);
+	step(110);
+	assert.equal(log.drops.at(-1)?.stack.book.title, "Health Exam");
+	assert.match(log.drops.at(-1).stack.book.pages[0], /Fenrir/);
+});
+
+await check("exam: the Master Report is used on both wolves", () => {
+	const { p, fenrir, luna } = keeperScene();
+	p.inventory.addItem(new ItemStack("dogfight:master_report"));
+	fenrir.interact(p, "dogfight:master_report");
+	flush();
+	assert.match(p.lastBar(), /Fenrir chosen.*Master Report on the second wolf/);
+	fenrir.interact(p, "dogfight:master_report");
+	flush();
+	assert.ok(p.inventory.slots[0], "the same wolf twice doesn't count");
+	luna.interact(p, "dogfight:master_report");
+	flush();
+	assert.equal(p.inventory.slots[0], undefined);
+	step(110);
+	const text = log.drops.at(-1)?.stack.book.pages.join("\n") ?? "";
+	assert.match(text, /Fenrir/);
+	assert.match(text, /Luna/);
+});
+
+await check("exam: a lead whose holder id doesn't compare still counts", () => {
+	const { p, fenrir } = keeperScene();
+	p.inventory.addItem(new ItemStack("dogfight:novice_report"));
+	Object.assign(fenrir.components["minecraft:leashable"], { isLeashed: true, leashHolder: { typeId: "minecraft:player", id: "other-format", location: { ...p.location } }, leashHolderEntityId: "other-format" });
+	step(10);
+	assert.equal(p.inventory.slots[0], undefined, "exam started");
 });
 
 if (failures) {
